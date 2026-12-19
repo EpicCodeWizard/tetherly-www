@@ -1,0 +1,269 @@
+/* unslop-ignore: the fonts are kept from the site this one is built on, on purpose.
+   Roboto Slab for display, Roboto for text, Roboto Mono for code: variable
+   latin files in public/fonts (licenses beside them). The two the first paint
+   needs are preloaded in index.html. */
+@font-face{font-family:'Roboto Slab';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/roboto-slab-latin.woff2') format('woff2-variations'),url('/fonts/roboto-slab-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD} /* unslop-ignore */
+@font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/roboto-latin.woff2') format('woff2-variations'),url('/fonts/roboto-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD} /* unslop-ignore */
+@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/roboto-mono-latin.woff2') format('woff2-variations'),url('/fonts/roboto-mono-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD} /* unslop-ignore */
+:root{--tl-font-display:'Roboto Slab',ui-serif,Georgia,serif;--tl-font-body:'Roboto',system-ui,sans-serif;--tl-font-mono:'Roboto Mono',ui-monospace,monospace}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  /* nothing may make the page scroll sideways */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    background: var(--tl-paper);
+    color: var(--tl-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    accent-color: theme("colors.primary");
+    caret-color: var(--tl-link);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    hyphens: none;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  ::selection {
+    background: rgb(47 107 194 / 0.18);
+    color: inherit;
+  }
+  [data-theme="dark"] ::selection {
+    background: rgb(126 174 236 / 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) ::selection {
+      background: rgb(126 174 236 / 0.28);
+    }
+  }
+  /* No outline rings (owner request). Keyboard focus still shows, as a soft
+     background tint, so the page stays usable without a mouse. */
+  :focus,
+  :focus-visible {
+    outline: none;
+  }
+  :focus-visible {
+    background-color: rgb(47 107 194 / 0.18);
+    border-radius: 6px;
+  }
+  /* big containers that take focus (a section jumped to, a scroll region)
+     don't tint; only the control itself does */
+  main:focus-visible,
+  section:focus-visible,
+  [tabindex="-1"]:focus-visible,
+  [role="region"]:focus-visible {
+    background-color: transparent;
+  }
+  .btn-solid:focus-visible {
+    background-color: var(--tl-spot-hover);
+    box-shadow: 0 0 0 2px var(--tl-paper), 0 0 0 4px var(--tl-ink);
+  }
+  .btn-line:focus-visible {
+    box-shadow: 0 0 0 2px var(--tl-paper), 0 0 0 4px var(--tl-link);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* press: scale 0.96 from the centre; hover colour eases in only while hovered, so
+     keyboard focus and leaving are instant */
+  .btn-solid {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-spot px-5 font-semibold text-[var(--tl-on-spot)] active:scale-[0.96];
+    font-stretch: 104%;
+    transition: transform 120ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .btn-line {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control border-[1.5px] border-ink bg-transparent px-4 font-semibold text-ink hover:bg-surface active:scale-[0.96];
+    font-stretch: 104%;
+    transition: transform 120ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .btn-solid:hover {
+    background: var(--tl-spot-hover);
+  }
+  .btn-solid:hover,
+  .btn-line:hover {
+    transition: transform 120ms cubic-bezier(0.32, 0.72, 0, 1), background-color 150ms ease-out;
+  }
+  .u-link {
+    @apply text-link underline decoration-1 underline-offset-[3px] transition-colors duration-150 hover:decoration-2;
+  }
+  /* the hero line: wide and heavy */
+  .display {
+    font-family: var(--tl-font-display);
+    font-weight: 640;
+    font-stretch: 112%;
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+  }
+  /* section heads: a step narrower, so the wide voice belongs to the cover */
+  .display-lg {
+    font-family: var(--tl-font-display);
+    font-weight: 660;
+    font-stretch: 106%;
+    font-size: clamp(2.1rem, 3.6vw, 3rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+  }
+  .wide {
+    font-stretch: 112%;
+  }
+  /* step numbers and the code digits: tall, narrow, like the figures on a manual */
+  .condensed {
+    font-stretch: 66%;
+  }
+  .small-print {
+    font-stretch: 90%;
+    @apply text-[0.8125rem] leading-relaxed text-muted;
+  }
+  .lede {
+    @apply text-lg leading-relaxed text-muted sm:text-xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header,
+  footer nav {
+    display: none;
+  }
+}
+
+/* Legal pages: tie the typography plugin's colours to the theme tokens so dark
+   mode works whichever way the theme was chosen (system or toggle). */
+.legal-prose {
+  --tw-prose-body: var(--tl-ink);
+  --tw-prose-headings: var(--tl-ink);
+  --tw-prose-bold: var(--tl-ink);
+  --tw-prose-links: var(--tl-link);
+  --tw-prose-bullets: var(--tl-muted);
+  --tw-prose-counters: var(--tl-muted);
+  --tw-prose-hr: var(--tl-line);
+  --tw-prose-quotes: var(--tl-ink);
+  --tw-prose-quote-borders: var(--tl-line);
+  --tw-prose-code: var(--tl-ink);
+  --tw-prose-th-borders: var(--tl-line);
+  --tw-prose-td-borders: var(--tl-line);
+}
+.legal-prose td:nth-child(3) {
+  min-width: 18rem;
+}
+.legal-prose :not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--tl-surface);
+  font-weight: 500;
+}
+.legal-prose :not(pre) > code::before,
+.legal-prose :not(pre) > code::after {
+  content: none;
+}
+
+/* on/off switch */
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--tl-ink);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid var(--tl-ink);
+  border-radius: 2px;
+  background: var(--tl-paper);
+  transition: transform 150ms ease-out, background-color 150ms, border-color 150ms;
+}
+.switch[aria-checked="true"] {
+  border-color: var(--tl-link);
+}
+.switch[aria-checked="true"]::after {
+  border-color: var(--tl-link);
+  background: var(--tl-link);
+  transform: translateX(1.25rem);
+}
+.switch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tl-paper), 0 0 0 4px var(--tl-link);
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch::after {
+    transition: none;
+  }
+}
+
+/* the feature picker: the panel redraws when you pick another feature */
+@keyframes panel-swap {
+  from {
+    opacity: 0;
+  }
+}
+.panel-swap {
+  animation: panel-swap 180ms ease-out;
+}
+
+/* the hero's tint runs out into the page instead of stopping at a line */
+.hero-fade {
+  background: linear-gradient(to bottom, var(--tl-hero) 0%, var(--tl-hero) 55%, var(--tl-paper) 100%);
+}
+/* the name and logo sit on a slightly darker chip with a faint edge */
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--tl-brand-edge);
+  border-radius: 8px;
+  background: var(--tl-brand-chip);
+}
+.logo-tile {
+  display: inline-flex;
+}
+
+/* a theme swap repaints at once, without every coloured element easing over */
+html.theme-swap *,
+html.theme-swap *::before,
+html.theme-swap *::after {
+  transition: none !important;
+}

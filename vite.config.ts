@@ -17,7 +17,7 @@ function spaFallback(): Plugin {
 }
 
 // https://vitejs.dev/config/
-// BASE_PATH: where the site is served from, e.g. /tetherly-www/ on GitHub Pages
+// BASE_PATH: a sub-path to serve the site from; unset, it is the domain root (tetherly.tools)
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
   plugins: [react(), spaFallback()],

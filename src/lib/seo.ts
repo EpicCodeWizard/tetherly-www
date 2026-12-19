@@ -1,5 +1,6 @@
-// no domain yet: canonical and og:url use the address the page is served from
-const origin = () => (typeof window === "undefined" ? "" : window.location.origin);
+// canonical and og:url always name the real domain, also in local previews
+export const SITE = "https://tetherly.tools";
+const origin = () => SITE;
 
 export const HOME_TITLE = "Tetherly: your iPhone on your Windows PC";
 export const HOME_DESCRIPTION =

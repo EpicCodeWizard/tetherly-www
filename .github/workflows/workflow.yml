@@ -54,9 +54,6 @@ jobs:
 
       - name: Build (type-check, client, prerender)
         run: pnpm run build
-        env:
-          # project Pages are served from /<repo>/
-          BASE_PATH: /${{ github.event.repository.name }}/
 
       - name: Upload the site
         if: github.event_name != 'pull_request'

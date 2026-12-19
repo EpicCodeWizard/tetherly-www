@@ -33,7 +33,7 @@ pnpm preview
 
 ## Deploy
 
-Every push to `main` builds the site and deploys `dist/` to GitHub Pages with `.github/workflows/workflow.yml`. Pull requests build without deploying.
+Every push to `main` builds the site and deploys `dist/` to GitHub Pages with `.github/workflows/workflow.yml`. Pull requests build without deploying. The site is served at [tetherly.tools](https://tetherly.tools).
 
 ## Contributing
 

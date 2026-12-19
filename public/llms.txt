@@ -1,0 +1,27 @@
+# Tetherly
+
+> A Microsoft Phone Link alternative for iPhone, built with Rust and Tauri. Free and open source under the AGPL-3.0.
+
+Tetherly connects an iPhone to a Windows 10 or 11 PC over the cable, Wi-Fi or Bluetooth. It uses the fastest link it has and moves to another when one drops. Setup starts by scanning a code with the iPhone camera.
+
+## Features
+
+- iPhone notifications as Windows notifications (Bluetooth)
+- Calls placed and answered from the PC, with contacts, recents and favorites. Call audio stays on the iPhone (Bluetooth)
+- Media controls (Bluetooth)
+- Clipboard sync: text, images and files (any link)
+- The iPhone's files as drive P: (cable or Wi-Fi)
+- Photos browsing, downloads and uploads (cable or Wi-Fi)
+- Screen mirroring over the cable or as an AirPlay receiver on Wi-Fi
+- Keyboard and mouse remote control of the iPhone (Bluetooth plus the cable or Wi-Fi)
+- The iPhone as a webcam and as a microphone (cable or Wi-Fi)
+
+## Requirements
+
+- Windows 10 version 1809 or newer, or Windows 11, 64-bit, AVX2 processor
+- iOS 17 or later
+
+## Links
+
+- Windows app: https://github.com/EpicCodeWizard/tetherly
+- iPhone app (Swift and SwiftUI): https://github.com/EpicCodeWizard/tetherly-ios

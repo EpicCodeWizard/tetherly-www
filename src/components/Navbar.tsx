@@ -155,7 +155,7 @@ export default function Navbar() {
             <MenuIcon size={22} strokeWidth={1.75} aria-hidden="true" />
           </button>
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className="wide flex min-h-11 shrink-0 items-center gap-2 text-[1.0625rem] font-extrabold sm:text-lg"
           >
             <span className="brand-chip">
@@ -169,7 +169,7 @@ export default function Navbar() {
               {NAV_ITEMS.map(({ id, label }) => (
                 <li key={id}>
                   <a
-                    href={`/#${id}`}
+                    href={`${import.meta.env.BASE_URL}#${id}`}
                     className={linkClass(id)}
                     aria-current={activeId === id ? "true" : undefined}
                   >
@@ -191,7 +191,7 @@ export default function Navbar() {
               GitHub
             </a>
             <ThemeSwitch className="hidden sm:inline-flex" />
-            <a href="/#download" className="btn-solid shrink-0 px-3 text-[0.9375rem] sm:px-4">
+            <a href={`${import.meta.env.BASE_URL}#download`} className="btn-solid shrink-0 px-3 text-[0.9375rem] sm:px-4">
               Download
             </a>
           </div>
@@ -215,7 +215,7 @@ export default function Navbar() {
           >
             <div className="mb-2 flex items-center justify-between">
               <a
-                href="/"
+                href={import.meta.env.BASE_URL}
                 className="wide flex items-center gap-2 text-lg font-extrabold"
                 onClick={closeDrawer}
               >
@@ -238,7 +238,7 @@ export default function Navbar() {
               {NAV_ITEMS.map(({ id, label }) => (
                 <a
                   key={id}
-                  href={`/#${id}`}
+                  href={`${import.meta.env.BASE_URL}#${id}`}
                   className={`flex min-h-12 items-center border-b border-line px-1 text-lg ${activeId === id ? "font-medium" : ""}`}
                   aria-current={activeId === id ? "true" : undefined}
                   onClick={closeDrawer}

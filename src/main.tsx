@@ -7,14 +7,14 @@ import "./index.css";
 
 const root = document.getElementById("root")!;
 const tree = (
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <App />
   </BrowserRouter>
 );
 
 // Only "/" is prerendered. Other routes (legal pages, via the SPA fallback) receive
 // the homepage markup, so hydrating it would mismatch; render those from scratch.
-if (root.hasChildNodes() && window.location.pathname === "/") {
+if (root.hasChildNodes() && window.location.pathname === import.meta.env.BASE_URL) {
   hydrateRoot(root, tree);
 } else {
   root.textContent = "";

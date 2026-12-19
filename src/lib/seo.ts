@@ -45,7 +45,8 @@ function canonicalLink(): HTMLLinkElement {
 }
 
 export function applyMeta({ title, description, path, robots }: PageMeta) {
-  const url = `${origin()}${path}`;
+  // path is router-relative; the base is where the site is served from
+  const url = `${origin()}${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`;
   document.title = title;
   metaByName("description").content = description;
   metaByName("robots").content =

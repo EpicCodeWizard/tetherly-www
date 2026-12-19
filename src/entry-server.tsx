@@ -5,7 +5,7 @@ import App from "./App.tsx";
 
 export function render(url: string): string {
   return renderToString(
-    <StaticRouter location={url}>
+    <StaticRouter basename={import.meta.env.BASE_URL} location={url}>
       <App />
     </StaticRouter>,
   );

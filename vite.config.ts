@@ -17,7 +17,9 @@ function spaFallback(): Plugin {
 }
 
 // https://vitejs.dev/config/
+// BASE_PATH: where the site is served from, e.g. /tetherly-www/ on GitHub Pages
 export default defineConfig({
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), spaFallback()],
   // pnpm preview serves the production build at http://localhost:4173/
   preview: { port: 4173 },

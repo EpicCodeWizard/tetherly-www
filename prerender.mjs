@@ -7,7 +7,8 @@ const { render } = await import(
 );
 
 const template = readFileSync("dist/index.html", "utf-8");
-const appHtml = render("/");
+// the homepage, at the base path the site was built for
+const appHtml = render(process.env.BASE_PATH || "/");
 
 if (!template.includes('<div id="root"></div>')) {
   throw new Error("prerender: could not find empty root placeholder in index.html");

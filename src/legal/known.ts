@@ -1,5 +1,5 @@
 export const KNOWN = {
-  EFFECTIVE_DATE: "December 18, 2026",
+  EFFECTIVE_DATE: "December 19, 2026",
 } as const;
 
 export interface LegalPageDef {

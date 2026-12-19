@@ -148,7 +148,7 @@ export default function ConnectFlow() {
             n={1}
             t="Scan the code"
             figure={<SetupCode />}
-            note="The first time, Tetherly puts its iPhone app on the phone over the cable. It signs the app with your Apple ID and doesn't save the password."
+            note="Install the iPhone app from TestFlight first. The link is in Download below."
           >
             Open Tetherly on the PC and scan its code with the iPhone camera.
           </Step>

@@ -2,7 +2,7 @@ import windowsLogo from "@/assets/logo/windows.svg";
 import logo from "@/assets/logo/tetherly.svg";
 import SendToComputer from "@/components/home/SendToComputer.tsx";
 
-import { IOS_REPO, REPO } from "@/lib/links.ts";
+import { IOS_REPO, REPO, TESTFLIGHT } from "@/lib/links.ts";
 const RELEASES = `${REPO}/releases/latest`;
 
 const WIN_REQ = [
@@ -65,9 +65,11 @@ export default function Download() {
             name="iPhone"
             requires={IOS_REQ}
           >
-            <p className="text-[0.9375rem] leading-relaxed text-muted">
-              There's nothing to get from the App Store. Tetherly for Windows installs the iPhone app
-              over the cable during setup. Its code is in{" "}
+            <a className="btn-line min-h-12 w-full px-6 text-base" href={TESTFLIGHT} target="_blank" rel="noopener noreferrer">
+              Get it on TestFlight
+            </a>
+            <p className="small-print mt-2 text-center">
+              Open the link on the iPhone. The code is in{" "}
               <a className="u-link" href={IOS_REPO} target="_blank" rel="noopener noreferrer">
                 tetherly-ios
               </a>

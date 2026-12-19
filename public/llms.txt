@@ -2,7 +2,7 @@
 
 > A Microsoft Phone Link alternative for iPhone, built with Rust and Tauri. Free and open source under the AGPL-3.0.
 
-Tetherly connects an iPhone to a Windows 10 or 11 PC over the cable, Wi-Fi or Bluetooth. It uses the fastest link it has and moves to another when one drops. Setup starts by scanning a code with the iPhone camera.
+Tetherly connects an iPhone to a Windows 10 or 11 PC over the cable, Wi-Fi or Bluetooth. It uses the fastest link it has and moves to another when one drops. The iPhone app installs through TestFlight. Setup starts by scanning a code with the iPhone camera.
 
 ## Features
 
@@ -24,4 +24,5 @@ Tetherly connects an iPhone to a Windows 10 or 11 PC over the cable, Wi-Fi or Bl
 ## Links
 
 - Windows app: https://github.com/EpicCodeWizard/tetherly
-- iPhone app (Swift and SwiftUI): https://github.com/EpicCodeWizard/tetherly-ios
+- iPhone app on TestFlight: https://testflight.apple.com/join/REPLACE_ME
+- iPhone app source (Swift and SwiftUI): https://github.com/EpicCodeWizard/tetherly-ios

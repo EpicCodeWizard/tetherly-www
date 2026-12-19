@@ -1,6 +1,6 @@
 # tetherly-www
 
-The website for [Tetherly](https://github.com/EpicCodeWizard/tetherly), a Microsoft Phone Link alternative for iPhone, built with Rust and Tauri. The iPhone app is in [tetherly-ios](https://github.com/EpicCodeWizard/tetherly-ios).
+The website for [Tetherly](https://github.com/EpicCodeWizard/tetherly), a Microsoft Phone Link alternative for iPhone, built with Rust and Tauri. The iPhone app is in [tetherly-ios](https://github.com/EpicCodeWizard/tetherly-ios) and ships through TestFlight.
 
 ![The Tetherly homepage hero: the app's main window next to an iPhone, with feature cards and the cable, Bluetooth and Wi-Fi link chips](public/og-image.png)
 

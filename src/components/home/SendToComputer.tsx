@@ -34,7 +34,7 @@ export default function SendToComputer({ className = "" }: { className?: string 
     <div className={`max-w-xl border-y border-ink py-4 ${className}`}>
       <p className="leading-relaxed text-muted">
         <span className="font-semibold text-ink">Reading this on your iPhone?</span> The
-        download goes on your Windows PC, and the PC puts the iPhone app on the phone.
+        download goes on your Windows PC. The iPhone app comes from TestFlight.
       </p>
       <button type="button" onClick={send} className="btn-line mt-3 w-full sm:w-auto">
         {copied ? "Link copied" : "Send this link to my PC"}

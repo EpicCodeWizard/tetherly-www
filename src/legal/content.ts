@@ -14,16 +14,13 @@ To work, the PC keeps the setup, the saved connections, contacts, call history a
 has downloaded, plus logs in \`%LOCALAPPDATA%\\Tetherly\\logs\`. **Pair a New iPhone** in the
 app deletes all of it.
 
-## Your Apple ID
-When Tetherly installs its iPhone app over the cable, it signs the app with an Apple ID you
-enter. The sign-in goes to Apple. Tetherly doesn't save the password.
-
 ## Updates
 The Windows app checks GitHub for a new release. GitHub sees that request like any other
 download; see GitHub's own privacy statement.
 
 ## This website
-This site sets no cookies and runs no analytics. The download buttons go to GitHub.
+This site sets no cookies and runs no analytics. The Windows download goes to GitHub and the iPhone link goes to
+Apple's TestFlight.
 
 ## Questions
 Open an issue on [GitHub](https://github.com/EpicCodeWizard/tetherly/issues).`;

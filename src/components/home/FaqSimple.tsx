@@ -14,7 +14,7 @@ const QA = [
   },
   {
     q: "How does the iPhone app get on my phone?",
-    a: "Tetherly for Windows installs it over the cable, signed with an Apple ID. It doesn't have to be the one on the iPhone, and the password isn't saved. With a free Apple ID the app has to be signed again every 7 days, and a phone can hold 3 apps installed this way. A paid developer account lasts a year.",
+    a: "Through TestFlight, Apple's app for beta testing. Open the TestFlight link from the Download section on the iPhone, get TestFlight from the App Store if it asks, then install Tetherly.",
   },
   {
     q: "Which Windows and iPhone do I need?",

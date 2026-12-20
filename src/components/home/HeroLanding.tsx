@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 
 import HeroDemo from "@/components/home/HeroDemo.tsx";
 import SendToComputer from "@/components/home/SendToComputer.tsx";
+import GhRibbon from "@/components/home/GhRibbon.tsx";
 
 // The headline, the download, then the working copy of the app with its key.
 // On wide screens the headline is set on one line, sized so it spans the full
@@ -37,6 +38,7 @@ export default function HeroLanding() {
   const title = useFitLine();
   return (
     <section id="home" className="hero-fade relative pb-16 pt-10 sm:pt-14 lg:pb-20 lg:pt-16">
+      <GhRibbon />
       <div className="container">
         <div className="text-center">
           <h1 ref={title} className="display text-[clamp(2.6rem,5.6vw,4.9rem)]">
@@ -44,8 +46,8 @@ export default function HeroLanding() {
           </h1>
           <div className="mx-auto mt-5 max-w-2xl lg:max-w-[54rem]">
             <p className="lede text-balance">
-              Tetherly puts your iPhone's notifications, calls, clipboard, files, photos,
-              screen, camera and microphone on a Windows 10 or 11 PC. It's a free, open
+              Use your iPhone's notifications, calls, clipboard, files, photos, screen,
+              camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open
               source alternative to Microsoft Phone Link.
             </p>
             <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-6">

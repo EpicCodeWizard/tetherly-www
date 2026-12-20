@@ -18,7 +18,7 @@ Tetherly connects an iPhone to a Windows 10 or 11 PC over the cable, Wi-Fi or Bl
 
 ## Requirements
 
-- Windows 10 version 1809 or newer, or Windows 11, 64-bit, AVX2 processor
+- Windows 10 version 1809 or newer, or Windows 11, 64-bit
 - iOS 17 or later
 
 ## Links

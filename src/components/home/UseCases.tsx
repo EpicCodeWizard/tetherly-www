@@ -1,17 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Minus, Plus, X } from "lucide-react";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 
-import { IconBluetooth, IconCable, IconWifi } from "@/components/icons/app.tsx";
 import { DETAILS, type Detail } from "@/lib/features.ts";
 
 // Every feature, one row each. Pick one and its panel shows beside the list on
 // wide screens, or opens under the row you tapped on narrow ones.
-
-const OVER = [
-  { k: "wired", label: "Cable", icon: IconCable },
-  { k: "wifi", label: "Wi-Fi", icon: IconWifi },
-  { k: "bluetooth", label: "Bluetooth", icon: IconBluetooth },
-] as const;
 
 function Panel({ d, swap }: { d: Detail; swap: boolean }) {
   const Icon = d.icon;
@@ -26,25 +19,6 @@ function Panel({ d, swap }: { d: Detail; swap: boolean }) {
             <span className="text-sm">On</span>
           </span>
         </div>
-        <ul className="grid min-w-[12rem] flex-1 gap-2" aria-label="Which links carry it">
-          {OVER.map((o) => {
-            const [yes, note] = d[o.k];
-            const LinkIcon = o.icon;
-            return (
-              <li key={o.k} className="flex items-center gap-3 border-b border-line pb-2 text-[0.9375rem] last:border-b-0">
-                <LinkIcon width={20} height={20} strokeWidth={1.8} className={yes ? "text-ink" : "text-muted"} aria-hidden="true" />
-                <span className={`flex-1 ${yes ? "font-semibold" : "text-muted"}`}>{o.label}</span>
-                {note && <span className="text-sm text-muted">{note}</span>}
-                {yes ? (
-                  <Check size={18} strokeWidth={2.5} className="text-link" aria-hidden="true" />
-                ) : (
-                  <X size={18} strokeWidth={2.25} className="text-muted" aria-hidden="true" />
-                )}
-                <span className="sr-only">{yes ? "works" : "doesn't work"}</span>
-              </li>
-            );
-          })}
-        </ul>
       </div>
       <p className="mt-6 max-w-[56ch] text-[1.0625rem] leading-relaxed">{d.text}</p>
     </div>
@@ -72,7 +46,7 @@ export default function UseCases() {
   }, [pick]);
 
   return (
-    <section id="features" className="py-16 lg:py-24">
+    <section id="features" className="bg-surface py-16 lg:py-24">
       <div className="container">
         <div className="max-w-2xl">
           <h2 className="display-lg">What it does</h2>

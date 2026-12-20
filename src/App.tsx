@@ -12,10 +12,8 @@ const LegalPage = lazy(() => import("@/components/LegalPage.tsx"));
 
 import HeroLanding from "@/components/home/HeroLanding.tsx";
 import UseCases from "@/components/home/UseCases.tsx";
-import Compare from "@/components/home/Compare.tsx";
 import ConnectFlow from "@/components/home/ConnectFlow.tsx";
 import FaqSimple from "@/components/home/FaqSimple.tsx";
-import GpuSupport from "@/components/home/GpuSupport.tsx";
 
 import { Theme } from "react-daisyui";
 import { THEME_KEY } from "@/lib/theme.ts";
@@ -42,8 +40,6 @@ function Home() {
       <HeroLanding />
       <ConnectFlow />
       <UseCases />
-      <Compare />
-      <GpuSupport />
       <Download />
       <FaqSimple />
     </>

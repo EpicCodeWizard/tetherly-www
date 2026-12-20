@@ -1,16 +1,34 @@
-import windowsLogo from "@/assets/logo/windows.svg";
-import logo from "@/assets/logo/tetherly.svg";
+import { Github } from "lucide-react";
+
+import { siApple } from "simple-icons";
+
 import SendToComputer from "@/components/home/SendToComputer.tsx";
 
 import { IOS_REPO, REPO, TESTFLIGHT } from "@/lib/links.ts";
-const RELEASES = `${REPO}/releases/latest`;
+const SETUP_EXE = `${REPO}/releases/latest/download/Tetherly_x64-setup.exe`;
 
 const WIN_REQ = [
   "Windows 10 version 1809 or newer, or Windows 11, 64-bit",
-  "A processor from 2013 or later (AVX2)",
-  "Bluetooth for notifications, media, calls and remote control",
+  "Bluetooth for best feature support (notifications, media, calls and remote control)",
 ];
 const IOS_REQ = ["iOS 17 or later (iPhone XR, XS, SE 2nd generation and newer)"];
+
+// white on the card's blue bar: both draw in currentColor
+function WindowsLogo() {
+  return (
+    <svg viewBox="0 0 88 88" width={22} height={22} fill="currentColor" aria-hidden="true">
+      <path d="M0 12.402l35.687-4.86.016 34.423-35.67.203zm35.67 33.529l.028 34.453L.028 75.48.026 45.7zm4.326-39.025L87.314 0v41.527l-47.318.376zm47.329 39.349l-.011 41.34-47.318-6.678-.066-34.739z" />
+    </svg>
+  );
+}
+
+function AppleLogo() {
+  return (
+    <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor" aria-hidden="true">
+      <path d={siApple.path} />
+    </svg>
+  );
+}
 
 // A window with the app's blue title bar; the platform name sits in the bar.
 function Card({ icon, name, requires, children }: { icon: React.ReactNode; name: string; requires: string[]; children: React.ReactNode }) {
@@ -50,37 +68,41 @@ export default function Download() {
 
         <div className="mt-12 grid gap-6">
           <Card
-            icon={<img alt="" width={24} height={24} className="h-6 w-6 rounded-[4px] bg-white p-[3px]" src={windowsLogo} />}
+            icon={<WindowsLogo />}
             name="Windows"
             requires={WIN_REQ}
           >
-            <a className="btn-solid min-h-12 w-full px-6 text-base" href={RELEASES} target="_blank" rel="noopener noreferrer">
-              Download the installer
+            <a className="btn-solid min-h-12 w-full px-6 text-base" href={SETUP_EXE}>
+              Download .exe (64-bit)
             </a>
-            <p className="small-print mt-2 text-center">From the latest release on GitHub</p>
           </Card>
 
           <Card
-            icon={<img alt="" width={24} height={24} className="h-6 w-6 rounded-[5px]" src={logo} />}
+            icon={<AppleLogo />}
             name="iPhone"
             requires={IOS_REQ}
           >
-            <a className="btn-line min-h-12 w-full px-6 text-base" href={TESTFLIGHT} target="_blank" rel="noopener noreferrer">
-              Get it on TestFlight
-            </a>
-            <p className="small-print mt-2 text-center">
-              Open the link on the iPhone. The code is in{" "}
-              <a className="u-link" href={IOS_REPO} target="_blank" rel="noopener noreferrer">
-                tetherly-ios
+            <div className="flex gap-3">
+              <a className="btn-line min-h-12 flex-1 whitespace-nowrap px-4 text-base sm:px-6" href={TESTFLIGHT} target="_blank" rel="noopener noreferrer">
+                Open TestFlight
               </a>
-              .
-            </p>
+              <a
+                className="btn-line min-h-12 gap-2 px-5 text-base"
+                href={IOS_REPO}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="tetherly-ios on Github"
+              >
+                <Github size={18} strokeWidth={1.75} aria-hidden="true" />
+                Github
+              </a>
+            </div>
           </Card>
         </div>
 
-        <p className="mt-10 max-w-3xl text-[0.9375rem] text-muted">
+        <p className="mt-10 text-[0.9375rem] text-muted">
           Tetherly is free and open source under the AGPL-3.0. The Windows app is written in Rust
-          with Tauri, and the iPhone app in Swift and SwiftUI. Both are on GitHub:{" "}
+          with Tauri, and the iPhone app in Swift and SwiftUI. Both are on Github:{" "}
           <a href={REPO} className="u-link" target="_blank" rel="noopener noreferrer">
             tetherly
           </a>{" "}

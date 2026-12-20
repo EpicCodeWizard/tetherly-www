@@ -31,10 +31,10 @@ export default function Footer() {
             </Link>
           ))}
           <a href={REPO} target="_blank" rel="noopener noreferrer" className={LINK}>
-            Windows app on GitHub
+            Windows app on Github
           </a>
           <a href={IOS_REPO} target="_blank" rel="noopener noreferrer" className={LINK}>
-            iPhone app on GitHub
+            iPhone app on Github
           </a>
         </nav>
         <div className="flex items-center justify-between gap-4 border-t border-line pt-6 lg:col-span-12">

@@ -7,8 +7,8 @@ import { FEATURES, HELD, limitedNow, usable, type Feature, type FeatureId, type 
 import "@/components/home/hero-demo.css";
 
 // The hero figure: Tetherly's main window on a PC (A) next to an iPhone (B).
-// It runs on the same rules as the app: cards turn on and off, window cards
-// open a window, and each card works only over the links its feature can use.
+// It runs on the same rules as the app: cards turn on and off, and each card
+// works only over the links its feature can use. Window cards open nothing.
 // Click a link chip to plug the cable in, or drop Bluetooth or Wi-Fi; the
 // fastest link up is the one in use. The buttons under the iPhone make
 // something happen on the phone, and the PC shows it when the card is on.
@@ -67,7 +67,7 @@ function Letter({ k }: { k: string }) {
 
 export default function HeroDemo() {
   const reduce = useReducedMotion();
-  const [links, setLinks] = useState<Links>(START_LINKS);
+  const [links] = useState<Links>(START_LINKS);
   const [toggles, setToggles] = useState<Toggles>(START_TOGGLES);
   const [win, setWin] = useState<Win>(null);
   const [banners, setBanners] = useState<Banner[]>([]);
@@ -174,28 +174,14 @@ export default function HeroDemo() {
     }
   };
 
-  const toggleLink = (k: LinkKind) => {
-    touch();
-    const next = { ...links, [k]: !links[k] };
-    setLinks(next);
-    const use = SPEED.find((x) => next[x]);
-    const label = LINKS.find((l) => l.kind === k)!.label;
-    announce(
-      `${label} ${next[k] ? "connected" : "disconnected"}. ${use ? `${LINKS.find((l) => l.kind === use)!.label} is in use.` : "The iPhone is not connected."}`,
-    );
-    if (win && !usable(FEATURES.find((f) => f.id === win)!, next)) setWin(null);
-    if (!next.bluetooth && call && call.state !== "active") setHint("");
-  };
+  // the link chips are clickable but change nothing
+  const toggleLink = () => touch();
 
   const activate = (f: Feature) => {
     touch();
     if (!usable(f, links)) return;
-    if (f.window) {
-      const open = win === f.id;
-      setWin(open ? null : (f.id as Win));
-      announce(open ? `${f.title} window closed.` : `${f.title} window open.`);
-      return;
-    }
+    // window cards are clickable but open nothing here
+    if (f.window) return;
     const id = f.id as keyof Toggles;
     const next = !toggles[id];
     setToggles((t) => ({ ...t, [id]: next }));
@@ -275,7 +261,7 @@ export default function HeroDemo() {
                     <span className="hd-who-none">Not connected</span>
                   )}
                 </div>
-                <div className="hd-links" role="group" aria-label="Links to the iPhone. Press one to connect or disconnect it.">
+                <div className="hd-links" role="group" aria-label="Links to the iPhone">
                   {LINKS.map((l) => {
                     const state = !links[l.kind] ? "Not connected" : inUse === l.kind ? "In use" : "Connected";
                     const cls = !links[l.kind] ? "hd-link-off" : inUse === l.kind ? "hd-link-active" : "";
@@ -287,7 +273,7 @@ export default function HeroDemo() {
                         className={`hd-link ${cls}`}
                         aria-pressed={links[l.kind]}
                         aria-label={`${l.label}: ${state}`}
-                        onClick={() => toggleLink(l.kind)}
+                        onClick={toggleLink}
                       >
                         <Icon className="hd-link-icon" width={18} height={18} strokeWidth={1.8} />
                         <span className="hd-link-text" aria-hidden="true">
@@ -461,7 +447,7 @@ export default function HeroDemo() {
       </div>
 
       <figcaption className="hd-caption">
-        <p>Press a card to turn it on or off. Press Wired, Bluetooth or Wi-Fi to connect or drop that link.</p>
+        <p>Press a card to turn it on or off.</p>
         <p className={`hd-hint ${hint ? "" : "invisible"}`}>{hint || " "}</p>
         <p className="sr-only" aria-live="polite">
           {say}
@@ -472,7 +458,7 @@ export default function HeroDemo() {
         <li>
           <Letter k="A" />
           <span>
-            <span className="sr-only">A: </span>The PC. Tetherly runs here, on Windows 10 or 11.
+            <span className="sr-only">A: </span>The PC, with Tetherly running here.
           </span>
         </li>
         <li>

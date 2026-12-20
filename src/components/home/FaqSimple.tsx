@@ -18,7 +18,7 @@ const QA = [
   },
   {
     q: "Which Windows and iPhone do I need?",
-    a: "Windows 10 version 1809 or newer, or Windows 11, on a 64-bit PC from 2013 or later. The iPhone needs iOS 17 or later. On Windows 10 the webcam shows up only in apps that use DirectShow; on Windows 11 every app sees it.",
+    a: "Windows 10 version 1809 or newer, or Windows 11, on a 64-bit PC. The iPhone needs iOS 17 or later. On Windows 10 the webcam shows up only in apps that use DirectShow; on Windows 11 every app sees it.",
   },
   {
     q: "Can I keep Microsoft Phone Link on?",
@@ -30,7 +30,7 @@ const QA = [
   },
   {
     q: "What does it cost, and where does my data go?",
-    a: "Nothing. Tetherly is free and open source under the AGPL-3.0. There's no account and no Tetherly server: the iPhone and the PC talk to each other directly. The Windows app checks GitHub for updates.",
+    a: "Nothing. Tetherly is free and open source under the AGPL-3.0. There's no account and no Tetherly server: the iPhone and the PC talk to each other directly. The Windows app checks Github for updates.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function FaqSimple() {
           <p className="lede mt-3">
             Something missing?{" "}
             <a href={`${REPO}/issues`} className="u-link" target="_blank" rel="noopener noreferrer">
-              Open an issue on GitHub
+              Open an issue on Github
             </a>
             .
           </p>

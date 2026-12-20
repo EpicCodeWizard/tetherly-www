@@ -64,7 +64,7 @@
   }
   :focus-visible {
     background-color: rgb(47 107 194 / 0.18);
-    border-radius: 6px;
+    border-radius: 4px;
   }
   /* big containers that take focus (a section jumped to, a scroll region)
      don't tint; only the control itself does */
@@ -182,7 +182,7 @@
 }
 .legal-prose :not(pre) > code {
   padding: 0.1em 0.3em;
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--tl-surface);
   font-weight: 500;
 }
@@ -200,7 +200,7 @@
   width: 2.75rem;
   height: 1.5rem;
   border: 1.5px solid var(--tl-ink);
-  border-radius: 4px;
+  border-radius: 2px;
   background: transparent;
   cursor: pointer;
 }
@@ -254,7 +254,7 @@
   gap: 0.5rem;
   padding: 8px 12px 8px 8px;
   border: 1px solid var(--tl-brand-edge);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--tl-brand-chip);
 }
 .logo-tile {
@@ -267,3 +267,23 @@ html.theme-swap *::before,
 html.theme-swap *::after {
   transition: none !important;
 }
+
+/* corner ribbon, pinned to the hero's top-right corner; only on screens wide
+   enough to leave that corner free. The band alone takes clicks. */
+.gh-ribbon {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.gh-ribbon svg { display: block; width: 160px; height: 160px; }
+@media (min-width: 1440px) {
+  .gh-ribbon svg { width: 180px; height: 180px; }
+}
+.gh-ribbon .gh-ribbon-band { pointer-events: visiblePainted; cursor: pointer; }
+@media (min-width: 1280px) {
+  .gh-ribbon { display: block; }
+}
+.gh-ribbon:focus-visible { outline: 2px solid var(--tl-link); outline-offset: -4px; }

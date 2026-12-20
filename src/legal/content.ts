@@ -15,15 +15,15 @@ has downloaded, plus logs in \`%LOCALAPPDATA%\\Tetherly\\logs\`. **Pair a New iP
 app deletes all of it.
 
 ## Updates
-The Windows app checks GitHub for a new release. GitHub sees that request like any other
-download; see GitHub's own privacy statement.
+The Windows app checks Github for a new release. Github sees that request like any other
+download; see Github's own privacy statement.
 
 ## This website
-This site sets no cookies and runs no analytics. The Windows download goes to GitHub and the iPhone link goes to
+This site sets no cookies and runs no analytics. The Windows download goes to Github and the iPhone link goes to
 Apple's TestFlight.
 
 ## Questions
-Open an issue on [GitHub](https://github.com/EpicCodeWizard/tetherly/issues).`;
+Open an issue on [Github](https://github.com/EpicCodeWizard/tetherly/issues).`;
 
 export const LEGAL_PAGES: LegalPageDef[] = [
   {

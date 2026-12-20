@@ -1,4 +1,5 @@
 import { IconBluetooth, IconCable, IconWifi } from "@/components/icons/app.tsx";
+import { TESTFLIGHT } from "@/lib/links.ts";
 
 // The only real sequence on the page, so the only numbers. Each figure is a
 // piece of the app's setup screen (windows/Pairing.tsx): the code to scan, the
@@ -113,7 +114,7 @@ function LinkChips() {
   );
 }
 
-function Step({ n, t, children, figure, note }: { n: number; t: string; children: React.ReactNode; figure: React.ReactNode; note?: string }) {
+function Step({ n, t, children, figure, note }: { n: number; t: string; children: React.ReactNode; figure: React.ReactNode; note?: React.ReactNode }) {
   return (
     <li className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 md:flex md:flex-col">
       <div className="col-start-2 row-start-2 mt-5 flex min-w-0 items-start md:order-3 md:mt-8 md:min-h-[12rem]">
@@ -148,7 +149,15 @@ export default function ConnectFlow() {
             n={1}
             t="Scan the code"
             figure={<SetupCode />}
-            note="Install the iPhone app from TestFlight first. The link is in Download below."
+            note={
+              <>
+                Install the iPhone app from{" "}
+                <a className="u-link" href={TESTFLIGHT} target="_blank" rel="noopener noreferrer">
+                  TestFlight
+                </a>{" "}
+                first.
+              </>
+            }
           >
             Open Tetherly on the PC and scan its code with the iPhone camera.
           </Step>
@@ -158,7 +167,7 @@ export default function ConnectFlow() {
           </Step>
 
           <Step n={3} t="Use any link" figure={<LinkChips />}>
-            Tetherly works over the cable, Wi-Fi or Bluetooth. It uses the fastest one it has and moves over when one drops.
+            Tetherly works over the cable, Wi-Fi or Bluetooth. Supports syncing notifications, calls, files, and more.
           </Step>
         </ol>
       </div>

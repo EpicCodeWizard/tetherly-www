@@ -11,11 +11,10 @@ import { applyThemeAttr } from "@/lib/theme.ts";
 const NAV_ITEMS = [
   { id: "how", label: "Setup" },
   { id: "features", label: "Features" },
-  { id: "links", label: "Links" },
   { id: "faq", label: "FAQs" },
 ];
 
-const SPY_IDS = ["home", "how", "features", "links", "gpu", "download", "faq"];
+const SPY_IDS = ["home", "how", "features", "download", "faq"];
 
 // Two modes. The page starts in whatever the computer is set to and keeps
 // following it until the visitor flips the switch; the flip lasts for the visit.
@@ -188,7 +187,7 @@ export default function Navbar() {
               className="hidden min-h-11 items-center gap-2 px-3 text-[0.9375rem] text-muted transition-colors duration-150 hover:text-ink sm:inline-flex"
             >
               <Github size={18} strokeWidth={1.75} aria-hidden="true" />
-              GitHub
+              Github
             </a>
             <ThemeSwitch className="hidden sm:inline-flex" />
             <a href={`${import.meta.env.BASE_URL}#download`} className="btn-solid shrink-0 px-3 text-[0.9375rem] sm:px-4">
@@ -254,7 +253,7 @@ export default function Navbar() {
                 onClick={closeDrawer}
               >
                 <Github size={18} strokeWidth={1.75} aria-hidden="true" />
-                GitHub
+                Github
               </a>
             </nav>
           </div>

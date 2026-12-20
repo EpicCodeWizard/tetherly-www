@@ -1,4 +1,5 @@
-import { Github } from "lucide-react";
+import { useState } from "react";
+import { Github, X } from "lucide-react";
 
 import { siApple } from "simple-icons";
 
@@ -53,7 +54,31 @@ function Card({ icon, name, requires, children }: { icon: React.ReactNode; name:
   );
 }
 
+// shown after the .exe link is clicked: the installer isn't code-signed yet
+function Notice({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  return (
+    <div
+      role="status"
+      className="max-w-3xl rounded-panel border border-line bg-sheet p-6 text-[0.9375rem] leading-relaxed"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="wide text-lg font-bold">{title}</h3>
+        <button
+          aria-label="Dismiss"
+          className="-mr-2 -mt-2 inline-flex h-11 w-11 items-center justify-center rounded-control text-muted transition-colors hover:text-ink"
+          onClick={onClose}
+          type="button"
+        >
+          <X size={18} strokeWidth={1.75} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="mt-2 space-y-3 text-muted [&_b]:font-medium [&_b]:text-ink">{children}</div>
+    </div>
+  );
+}
+
 export default function Download() {
+  const [showWindowsNotice, setShowWindowsNotice] = useState(false);
   return (
     <section className="py-16 lg:py-24" id="download">
       <div className="container">
@@ -72,10 +97,35 @@ export default function Download() {
             name="Windows"
             requires={WIN_REQ}
           >
-            <a className="btn-solid min-h-12 w-full px-6 text-base" href={SETUP_EXE}>
+            <a className="btn-solid min-h-12 w-full px-6 text-base" href={SETUP_EXE} onClick={() => setShowWindowsNotice(true)}>
               Download .exe (64-bit)
             </a>
           </Card>
+
+          {showWindowsNotice && (
+            <Notice title="Your download is starting" onClose={() => setShowWindowsNotice(false)}>
+              <p>
+                The installer isn't code-signed yet, so when you run it Windows SmartScreen may show a
+                blue <b>"Windows protected your PC"</b> box. To run it anyway:
+              </p>
+              <ol className="list-inside list-decimal space-y-1">
+                <li>
+                  Click <b>More info</b> on that box.
+                </li>
+                <li>
+                  Click <b>Run anyway</b> at the bottom.
+                </li>
+              </ol>
+              <p>
+                If your browser holds the <b>.exe</b> download, choose <b>Keep</b>. In Edge or Chrome
+                that option is under the <b>⋯</b> menu next to the download.
+              </p>
+              <p>
+                This is how Windows treats any unsigned app. It doesn't mean the app is unsafe, and the
+                warnings will stop once the builds are signed.
+              </p>
+            </Notice>
+          )}
 
           <Card
             icon={<AppleLogo />}

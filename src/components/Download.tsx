@@ -4,7 +4,7 @@ import { siApple } from "simple-icons";
 
 import SendToComputer from "@/components/home/SendToComputer.tsx";
 
-import { IOS_REPO, REPO, TESTFLIGHT } from "@/lib/links.ts";
+import { IOS_REPO, REPO } from "@/lib/links.ts";
 const SETUP_EXE = `${REPO}/releases/latest/download/Tetherly_x64-setup.exe`;
 
 const WIN_REQ = [
@@ -83,9 +83,12 @@ export default function Download() {
             requires={IOS_REQ}
           >
             <div className="flex gap-3">
-              <a className="btn-line min-h-12 flex-1 whitespace-nowrap px-4 text-base sm:px-6" href={TESTFLIGHT} target="_blank" rel="noopener noreferrer">
-                Open TestFlight
-              </a>
+              <span
+                className="btn-line pointer-events-none min-h-12 flex-1 whitespace-nowrap px-4 text-base opacity-60 sm:px-6"
+                aria-disabled="true"
+              >
+                TestFlight coming soon
+              </span>
               <a
                 className="btn-line min-h-12 gap-2 px-5 text-base"
                 href={IOS_REPO}

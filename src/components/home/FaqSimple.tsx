@@ -14,7 +14,7 @@ const QA = [
   },
   {
     q: "How does the iPhone app get on my phone?",
-    a: "Through TestFlight, Apple's app for beta testing. Open the TestFlight link from the Download section on the iPhone, get TestFlight from the App Store if it asks, then install Tetherly.",
+    a: "The Windows app installs it. Plug the iPhone into the PC, sign in with your Apple ID in the Windows app, and it puts Tetherly on the phone. TestFlight coming soon.",
   },
   {
     q: "Which Windows and iPhone do I need?",

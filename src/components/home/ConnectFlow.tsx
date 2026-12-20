@@ -1,5 +1,4 @@
 import { IconBluetooth, IconCable, IconWifi } from "@/components/icons/app.tsx";
-import { TESTFLIGHT } from "@/lib/links.ts";
 
 // The only real sequence on the page, so the only numbers. Each figure is a
 // piece of the app's setup screen (windows/Pairing.tsx): the code to scan, the
@@ -150,13 +149,7 @@ export default function ConnectFlow() {
             t="Scan the code"
             figure={<SetupCode />}
             note={
-              <>
-                Install the iPhone app from{" "}
-                <a className="u-link" href={TESTFLIGHT} target="_blank" rel="noopener noreferrer">
-                  TestFlight
-                </a>{" "}
-                first.
-              </>
+              <>Install the iPhone app from the Windows app first. TestFlight coming soon.</>
             }
           >
             Open Tetherly on the PC and scan its code with the iPhone camera.

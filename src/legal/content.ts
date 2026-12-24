@@ -6,7 +6,7 @@ with your data, and what this website does.
 ## No account, no server
 Tetherly has no account and no server of its own. The iPhone and the PC talk to each other
 directly, over the cable, the local Wi-Fi network or Bluetooth. Your notifications, calls,
-contacts, clipboard, files, photos, screen, camera and microphone go from the phone to the PC
+contacts, clipboard, files, photos, screen, audio, camera and microphone go from the phone to the PC
 and nowhere else.
 
 ## What stays on the PC

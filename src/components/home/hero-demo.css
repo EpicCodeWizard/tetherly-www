@@ -217,7 +217,8 @@
   font-weight: 650;
   line-height: 1.2;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  /* "Bluetooth Speaker" takes two lines on a small tile instead of an ellipsis */
+  text-wrap: balance;
 }
 .hd-card-state {
   overflow: hidden;

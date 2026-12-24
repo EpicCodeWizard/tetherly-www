@@ -15,7 +15,7 @@ import "@/components/home/hero-demo.css";
 // Nothing here talks to a real phone.
 
 type LinkKind = keyof Links;
-type Toggles = Record<"notifications" | "media" | "clipboard" | "files" | "camera" | "microphone", boolean>;
+type Toggles = Record<"notifications" | "media" | "clipboard" | "files" | "camera" | "microphone" | "speaker", boolean>;
 type Win = "screen" | "phone" | "photos" | null;
 type Call = { who: string; state: "incoming" | "outgoing" | "active" } | null;
 type Banner = { id: number; app: string; title: string; body: string };
@@ -40,7 +40,7 @@ const CLIPS = ["Gate B14, boarding 9:40", "4417 Elm Street, Apt 2", "Meeting not
 const PEOPLE = ["Maya", "Dad", "Office"];
 
 const START_LINKS: Links = { wired: false, bluetooth: true, wifi: true };
-const START_TOGGLES: Toggles = { notifications: true, media: false, clipboard: true, files: false, camera: false, microphone: false };
+const START_TOGGLES: Toggles = { notifications: true, media: false, clipboard: true, files: false, camera: false, microphone: false, speaker: false };
 
 function useReducedMotion() {
   const [reduce, setReduce] = useState(false);

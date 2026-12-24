@@ -9,12 +9,13 @@ Tetherly connects an iPhone to a Windows 10 or 11 PC over the cable, Wi-Fi or Bl
 - iPhone notifications as Windows notifications (Bluetooth)
 - Calls placed and answered from the PC, with contacts, recents and favorites. Call audio stays on the iPhone (Bluetooth)
 - Media controls (Bluetooth)
-- Clipboard sync: text, images and files (any link)
+- Clipboard sync: text, images and files (any link). On the iPhone, the Send Clipboard and Get Clipboard shortcuts, which can go in Control Center
 - The iPhone's files as drive P: (cable or Wi-Fi)
 - Photos browsing, downloads and uploads (cable or Wi-Fi)
 - Screen mirroring over the cable or as an AirPlay receiver on Wi-Fi
 - Keyboard and mouse remote control of the iPhone (Bluetooth plus the cable or Wi-Fi)
 - The iPhone as a webcam and as a microphone (cable or Wi-Fi)
+- Bluetooth Speaker: the PC plays the iPhone's audio. Off by default. Bluetooth first when the iPhone is on Bluetooth, then AirPlay over Wi-Fi, then the cable. It stops during calls
 
 ## Requirements
 

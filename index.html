@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Tetherly: your iPhone on your Windows PC</title>
-    <meta name="description" content="Use your iPhone's notifications, calls, clipboard, files, photos, screen, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link." />
+    <meta name="description" content="Use your iPhone's notifications, calls, clipboard, files, photos, screen, audio, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link." />
     <meta name="author" content="Sarvesh Madullapalli" />
     <meta name="application-name" content="Tetherly" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tetherly" />
     <meta property="og:title" content="Tetherly: your iPhone on your Windows PC" />
-    <meta property="og:description" content="Use your iPhone's notifications, calls, clipboard, files, photos, screen, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link." />
+    <meta property="og:description" content="Use your iPhone's notifications, calls, clipboard, files, photos, screen, audio, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link." />
     <meta property="og:image" content="https://tetherly.tools/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tetherly: your iPhone on your Windows PC" />
-    <meta name="twitter:description" content="Use your iPhone's notifications, calls, clipboard, files, photos, screen, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link." />
+    <meta name="twitter:description" content="Use your iPhone's notifications, calls, clipboard, files, photos, screen, audio, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link." />
     <meta name="twitter:image" content="https://tetherly.tools/og-image.png" />
 
     <link rel="dns-prefetch" href="https://github.com" />
@@ -46,7 +46,7 @@
           {
             "@type": "SoftwareApplication",
             "name": "Tetherly",
-            "description": "A Microsoft Phone Link alternative for iPhone, built with Rust and Tauri. It brings an iPhone's notifications, calls, contacts, media controls, clipboard, files, photos, screen, camera and microphone to a Windows PC over the cable, Wi-Fi or Bluetooth.",
+            "description": "A Microsoft Phone Link alternative for iPhone, built with Rust and Tauri. It brings an iPhone's notifications, calls, contacts, media controls, clipboard, files, photos, screen, audio, camera and microphone to a Windows PC over the cable, Wi-Fi or Bluetooth.",
             "operatingSystem": "Windows 10, Windows 11, iOS 17",
             "applicationCategory": "UtilitiesApplication",
             "downloadUrl": "https://github.com/EpicCodeWizard/tetherly/releases/latest",
@@ -69,7 +69,7 @@
                 "name": "Does it work without Bluetooth?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, over the cable or Wi-Fi: the clipboard, files, photos, screen mirroring, the camera, the microphone and your contacts. Notifications, media controls, calls and remote control need Bluetooth, because that's the only way iOS offers them."
+                  "text": "Yes, over the cable or Wi-Fi: the clipboard, files, photos, screen mirroring, the camera, the microphone, the Bluetooth Speaker card and your contacts. Notifications, media controls, calls and remote control need Bluetooth, because that's the only way iOS offers them."
                 }
               },
               {
@@ -78,6 +78,22 @@
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "No. You answer, place, hold and end calls from the PC, but you talk through the iPhone. Call audio stays on the phone."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can the PC play my iPhone's audio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, with the Bluetooth Speaker card. It's off until you turn it on. When the iPhone is on Bluetooth, the PC uses Bluetooth audio, because the phone sends to it on its own and there's no AirPlay menu to pick from. Otherwise the PC shows up as an AirPlay speaker over Wi-Fi, or plays the audio over the cable. It stops for calls, and while the speaker uses AirPlay or the cable, screen mirroring waits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the clipboard work on the iPhone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Two shortcuts, Send Clipboard and Get Clipboard. The iPhone app installs them from Apple's Shortcuts links. To run them from Control Center, add a Shortcut control there and pick one of them."
                 }
               },
               {
@@ -130,7 +146,7 @@
     <div id="root"></div>
     <noscript>
       <h1>Tetherly: your iPhone on your Windows PC</h1>
-      <p>Use your iPhone's notifications, calls, clipboard, files, photos, screen, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link.</p>
+      <p>Use your iPhone's notifications, calls, clipboard, files, photos, screen, audio, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link.</p>
       <p><a href="https://github.com/EpicCodeWizard/tetherly/releases/latest">Download Tetherly for Windows</a></p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

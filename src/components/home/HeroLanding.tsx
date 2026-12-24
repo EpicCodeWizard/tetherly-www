@@ -47,7 +47,7 @@ export default function HeroLanding() {
           <div className="mx-auto mt-5 max-w-2xl lg:max-w-[54rem]">
             <p className="lede text-balance">
               Use your iPhone's notifications, calls, clipboard, files, photos, screen,
-              camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open
+              audio, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open
               source alternative to Microsoft Phone Link.
             </p>
             <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-6">

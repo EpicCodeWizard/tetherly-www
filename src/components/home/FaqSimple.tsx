@@ -6,11 +6,19 @@ import { REPO } from "@/lib/links.ts";
 const QA = [
   {
     q: "Does it work without Bluetooth?",
-    a: "Yes, over the cable or Wi-Fi: the clipboard, files, photos, screen mirroring, the camera, the microphone and your contacts. Notifications, media controls, calls and remote control need Bluetooth, because that's the only way iOS offers them.",
+    a: "Yes, over the cable or Wi-Fi: the clipboard, files, photos, screen mirroring, the camera, the microphone, the Bluetooth Speaker card and your contacts. Notifications, media controls, calls and remote control need Bluetooth, because that's the only way iOS offers them.",
   },
   {
     q: "Does the call audio come through the PC?",
     a: "No. You answer, place, hold and end calls from the PC, but you talk through the iPhone. Call audio stays on the phone.",
+  },
+  {
+    q: "Can the PC play my iPhone's audio?",
+    a: "Yes, with the Bluetooth Speaker card. It's off until you turn it on. When the iPhone is on Bluetooth, the PC uses Bluetooth audio, because the phone sends to it on its own and there's no AirPlay menu to pick from. Otherwise the PC shows up as an AirPlay speaker over Wi-Fi, or plays the audio over the cable. It stops for calls, and while the speaker uses AirPlay or the cable, screen mirroring waits.",
+  },
+  {
+    q: "How does the clipboard work on the iPhone?",
+    a: "Two shortcuts, Send Clipboard and Get Clipboard. The iPhone app installs them from Apple's Shortcuts links. To run them from Control Center, add a Shortcut control there and pick one of them.",
   },
   {
     q: "How does the iPhone app get on my phone?",

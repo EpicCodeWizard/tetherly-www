@@ -4,7 +4,7 @@ const origin = () => SITE;
 
 export const HOME_TITLE = "Tetherly: your iPhone on your Windows PC";
 export const HOME_DESCRIPTION =
-  "Use your iPhone's notifications, calls, clipboard, files, photos, screen, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link.";
+  "Use your iPhone's notifications, calls, clipboard, files, photos, screen, audio, camera and microphone on a Windows 10 or 11 PC. Tetherly is a free, open source alternative to Microsoft Phone Link.";
 
 export interface PageMeta {
   title: string;

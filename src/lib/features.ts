@@ -11,6 +11,7 @@ import {
   IconPhone,
   IconPhotos,
   IconScreen,
+  IconSpeaker,
 } from "@/components/icons/app.tsx";
 
 // What each feature needs, from the app's feature gate (src-tauri/src/featuregate.rs):
@@ -26,7 +27,8 @@ export type FeatureId =
   | "files"
   | "photos"
   | "camera"
-  | "microphone";
+  | "microphone"
+  | "speaker";
 
 export type Feature = {
   id: FeatureId;
@@ -50,6 +52,7 @@ export const FEATURES: Feature[] = [
   { id: "photos", title: "Photos", icon: IconPhotos, need: "fast", window: true },
   { id: "camera", title: "Camera", icon: IconCamera, need: "fast" },
   { id: "microphone", title: "Microphone", icon: IconMic, need: "fast" },
+  { id: "speaker", title: "Bluetooth Speaker", icon: IconSpeaker, need: "any" },
 ];
 
 // the app's own reasons (en.json main.held)
@@ -114,10 +117,19 @@ export const DETAILS: Detail[] = [
     bluetooth: [true],
   },
   {
+    key: "speaker",
+    title: "Bluetooth Speaker",
+    icon: IconSpeaker,
+    text: "Turn on the Bluetooth Speaker card and the PC plays the iPhone's audio. With the iPhone on Bluetooth, the phone sends its audio to the PC on its own, with no AirPlay menu. Without Bluetooth, the PC shows up as an AirPlay speaker over Wi-Fi, or plays the audio over the cable. It stops during calls and starts again after, so call audio stays on the iPhone.",
+    wired: [true, "Audio only"],
+    wifi: [true, "AirPlay"],
+    bluetooth: [true, "First choice"],
+  },
+  {
     key: "clipboard",
     title: "Clipboard",
     icon: IconClipboard,
-    text: "Copy on one device and paste on the other. Text, images and files sync both ways.",
+    text: "Copy on one device and paste on the other. Text, images and files sync both ways. On the iPhone, two shortcuts do it: Send Clipboard and Get Clipboard. The iPhone app installs them, and you can add both to Control Center.",
     wired: [true],
     wifi: [true],
     bluetooth: [true],
@@ -144,7 +156,7 @@ export const DETAILS: Detail[] = [
     key: "screen",
     title: "Screen mirroring",
     icon: IconScreen,
-    text: "The iPhone's screen and sound, mirrored in a phone-shaped window on the PC. The PC also shows up in the iPhone's Screen Mirroring list, like an AirPlay receiver.",
+    text: "The iPhone's screen and sound, mirrored in a phone-shaped window on the PC, over the cable or Wi-Fi. The PC also shows up in the iPhone's Screen Mirroring list, like an AirPlay receiver.",
     wired: [true],
     wifi: [true, "AirPlay"],
     bluetooth: [false],

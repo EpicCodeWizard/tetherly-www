@@ -102,6 +102,11 @@ export default function UseCases() {
             <Panel d={d} swap={picked} />
           </div>
         </div>
+
+        <p className="mt-10 max-w-2xl text-[1.0625rem] leading-relaxed text-muted lg:mt-14">
+          <span className="font-bold text-ink">Coming soon:</span> Messages, Find My, Safari tabs, Voice Memos and Passwords
+          sync, with more to follow.
+        </p>
       </div>
     </section>
   );

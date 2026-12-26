@@ -9,7 +9,7 @@ import { IOS_REPO, REPO } from "@/lib/links.ts";
 const SETUP_EXE = `${REPO}/releases/latest/download/Tetherly_x64-setup.exe`;
 
 const WIN_REQ = [
-  "Windows 10 version 1809 or newer, or Windows 11, 64-bit",
+  "Windows 10 version 1809 (the October 2018 update) or newer, or Windows 11, 64-bit",
   "Bluetooth for best feature support (notifications, media, calls and remote control)",
 ];
 const IOS_REQ = ["iOS 17 or later (iPhone XR, XS, SE 2nd generation and newer)"];

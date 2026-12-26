@@ -66,10 +66,18 @@
             "mainEntity": [
               {
                 "@type": "Question",
+                "name": "Why can't I install Tetherly from the App Store?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Putting an app on the App Store needs a paid Apple developer account, and Tetherly is free. A TestFlight build is coming soon. For now, Tetherly installs the iPhone app over a USB cable (aka sideloading), signed with your own Apple ID."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Does it work without Bluetooth?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, over the cable or Wi-Fi: the clipboard, files, photos, screen mirroring, the camera, the microphone, the Bluetooth Speaker card and your contacts. Notifications, media controls, calls and remote control need Bluetooth, because that's the only way iOS offers them."
+                  "text": "Yes, over the cable or Wi-Fi: the clipboard, files, photos, screen mirroring, the camera, the microphone, the Bluetooth Speaker card and your contacts. Notifications, media controls, calls and remote control need Bluetooth, due to iOS requirements."
                 }
               },
               {
@@ -85,7 +93,7 @@
                 "name": "Can the PC play my iPhone's audio?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, with the Bluetooth Speaker card. It's off until you turn it on. When the iPhone is on Bluetooth, the PC uses Bluetooth audio, because the phone sends to it on its own and there's no AirPlay menu to pick from. Otherwise the PC shows up as an AirPlay speaker over Wi-Fi, or plays the audio over the cable. It stops for calls, and while the speaker uses AirPlay or the cable, screen mirroring waits."
+                  "text": "Yes, with the Bluetooth Speaker card. When turned on, the PC shows up as a Bluetooth speaker within the iPhone audio outputs section. Without bluetooth, the PC shows up as an AirPlay speaker over Wi-Fi, or plays the audio over the cable. It stops for calls, and while the speaker uses AirPlay or the cable, screen mirroring waits."
                 }
               },
               {
@@ -93,7 +101,7 @@
                 "name": "How does the clipboard work on the iPhone?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Two shortcuts, Send Clipboard and Get Clipboard. The iPhone app installs them from Apple's Shortcuts links. To run them from Control Center, add a Shortcut control there and pick one of them."
+                  "text": "The iPhone app includes two shortcuts: Send Clipboard copies the iPhone's clipboard to the PC, and Get Clipboard copies the PC's to the iPhone. To run them from Control Center, add a Shortcut control and pick one."
                 }
               },
               {
@@ -101,7 +109,7 @@
                 "name": "How does the iPhone app get on my phone?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The Windows app installs it. Plug the iPhone into the PC, sign in with your Apple ID in the Windows app, and it puts Tetherly on the phone. TestFlight coming soon."
+                  "text": "The Windows app installs it. Plug the iPhone into the PC, sign in with your Apple ID in the Windows app, and it puts Tetherly on the phone. Tetherly does not store any credentials; login information goes straight to Apple's servers for authenticating the device. TestFlight coming soon."
                 }
               },
               {
@@ -109,7 +117,7 @@
                 "name": "Which Windows and iPhone do I need?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Windows 10 version 1809 or newer, or Windows 11, on a 64-bit PC. The iPhone needs iOS 17 or later. On Windows 10 the webcam shows up only in apps that use DirectShow; on Windows 11 every app sees it."
+                  "text": "Windows 10 version 1809 (the October 2018 update) or newer, or Windows 11, on a 64-bit PC. The iPhone needs iOS 17 (iPhone XR, XS, SE 2nd generation and newer) or later"
                 }
               },
               {
@@ -117,7 +125,7 @@
                 "name": "Can I keep Microsoft Phone Link on?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Better not. Phone Link takes the iPhone's audio and blocks calls and contacts, so Tetherly asks you to turn it off and links to the setting."
+                  "text": "Tetherly manages messages and calls, so Microsoft Phone Link conflicts with it. Phone Link takes the iPhone's audio and blocks calls and contacts, so Tetherly asks you to turn it off and links to the setting."
                 }
               },
               {
@@ -125,7 +133,7 @@
                 "name": "Do I need the Apple Devices app?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "For the cable, yes. Tetherly reaches the iPhone over USB through Apple's device service, which comes with the Apple Devices app (or iTunes). Wi-Fi and Bluetooth don't need it."
+                  "text": "Yes, it is required. Tetherly reaches the iPhone over USB through Apple's device service (in order to install the companion mobile app), which comes with the Apple Devices app (or iTunes)."
                 }
               },
               {
